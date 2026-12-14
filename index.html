@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MetroBoophone · бронирование сеанса</title>
+<meta name="description" content="MetroBoophone — игровой клуб у окна метро. Выберите сеанс, место и оплатите игру в телефон.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23D71921'/%3E%3Crect x='23' y='14' width='18' height='36' rx='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='44' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header id="hdr">
+  <a class="tab" href="#top" aria-label="MetroBoophone, в начало">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3.2"/><path d="M10 5.4h4"/><circle cx="12" cy="18.1" r="1.1"/></svg>
+  </a>
+  <nav aria-label="Основная навигация">
+    <a href="#book">Сеансы</a>
+    <a href="#tariffs">Тарифы</a>
+    <a href="#seats">Места</a>
+    <a href="#pay">Оплата</a>
+  </nav>
+  <span class="hdr-note mono">МОСКВА · 10:00–17:00</span>
+  <a class="cta" href="#book">Забронировать</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="menu"><span>Меню</span><i></i></button>
+</header>
+
+<aside id="rail" aria-label="Разделы">
+  <button data-r="book"><span>Сеансы</span><i></i></button>
+  <button data-r="tariffs"><span>Тарифы</span><i></i></button>
+  <button data-r="seats"><span>Места</span><i></i></button>
+  <button data-r="pay"><span>Оплата</span><i></i></button>
+</aside>
+
+<main>
+  <section id="top" class="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="sun"></div>
+      <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+      <svg class="skyline far" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0 320V220h46v-44h34v44h40V150h28v-42h22v42h54v70h44v-98h30v98h52v-52h26v52h58v-118h24v-34h20v34h24v118h46v-72h30v72h48v-42h34v42h58V182h28v-64h26v64h30v138h44v-86h30v86h54v-52h26v52h56V196h30v-52h24v52h32v124h50v-78h30v78h60v-96h26v96h48z"/>
+      </svg>
+      <svg class="skyline near" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <path d="M0 300V250h60v-52h44v52h52v-84h30v84h66v-40h38v40h70v-108h26v108h58v-58h32v58h64v-92h28v92h56v-44h36v44h72v-76h30v76h52v-38h34v38h62v-64h28v64h58v-50h30v50h54v-96h26v96h64v-58h32v58h56v-42h34v42h64v-70h26v70h50z"/>
+      </svg>
+      <div class="bridge"><span class="train"></span></div>
+      <div class="water"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="vignette"></div>
+    </div>
+
+    <div class="hero-copy" data-rev>
+      <p class="eyebrow">MetroBoophone · игровой клуб у метро</p>
+      <h1 class="h">Играй<br>у окна.</h1>
+      <p class="lead">Восемь сеансов в день.<br>Восемь мест у панорамного окна.</p>
+      <div class="row">
+        <a class="btn r" href="#book">Выбрать сеанс →</a>
+        <a class="btn o" href="#tariffs">Смотреть тарифы</a>
+      </div>
+    </div>
+
+    <div class="device-wrap" aria-hidden="true">
+      <div class="device">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="game">
+            <div class="g-ring r1"></div><div class="g-ring r2"></div><div class="g-ring r3"></div>
+            <div class="g-hill h1"></div><div class="g-hill h2"></div>
+            <div class="g-road"></div>
+            <div class="g-hud top"><span class="live-dot"></span>LIVE<b>04:12</b></div>
+            <div class="g-score">12 480<small>ОЧКИ</small></div>
+            <div class="g-joy"></div>
+            <div class="g-btn"></div>
+            <div class="g-name">METRO<br>RUN</div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1"><small>Сеанс 8:10</small><b>14 р</b></div>
+      <div class="float f2"><small>Свободно</small><b>6 из 8</b></div>
+      <div class="float f3"><small>Длительность</small><b>55 мин</b></div>
+    </div>
+
+    <div class="live mono" aria-hidden="true">СТАНЦИЯ <b>«ОКНО»</b><br>ОТКРЫТО <b>8:10–16:35</b><br>ТАРИФ <b>от 7 р</b></div>
+    <div class="hint mid"><span class="ring">↓</span>Листай к сеансам</div>
+  </section>
+
+  <section class="facts" aria-label="Клуб в цифрах">
+    <div><b>08</b><small>сеансов в день</small></div>
+    <div><b>08</b><small>мест у окна</small></div>
+    <div><b>55</b><small>минут игра</small></div>
+    <div><b>7–14 р</b><small>цена сеанса</small></div>
+  </section>
+
+  <section id="book" class="light">
+    <div class="wrap">
+      <header class="sec-head" data-rev>
+        <p class="eyebrow">01 · Сеансы</p>
+        <h2 class="h m">Выбери<br>сеанс.</h2>
+        <p class="p">Сначала день. Потом время. Для каждого дня — только те сеансы, которые работают.</p>
+      </header>
+
+      <div class="panel" data-rev>
+        <div class="panel-top">
+          <div>
+            <p class="kicker mono">День</p>
+            <div class="days" id="days"></div>
+          </div>
+          <p class="day-note" id="dayNote">Сеансы начинаются с 8:10.</p>
+        </div>
+        <div class="times" id="times" aria-live="polite"></div>
+      </div>
+
+      <div class="book-foot" data-rev>
+        <p class="mono">14:35 · пн, вт, ср, пт &nbsp;/&nbsp; 15:40 · только ср</p>
+        <a class="btn k" href="#seats" id="toSeats">Выбрать место →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tariffs" class="dark">
+    <div class="wrap">
+      <header class="sec-head spread" data-rev>
+        <div>
+          <p class="eyebrow">02 · Тарифы</p>
+          <h2 class="h m">Цена<br>по часам.</h2>
+        </div>
+        <p class="p">Раннее утро — дороже: окно свободнее, город только просыпается. Днём — дешевле.</p>
+      </header>
+      <div class="tariffs" id="tariffsList" data-rev></div>
+      <p class="note mono">Оплата на сайте — демонстрационная. Деньги не списываются.</p>
+    </div>
+  </section>
+
+  <section id="seats" class="light">
+    <div class="wrap">
+      <header class="sec-head" data-rev>
+        <p class="eyebrow">03 · Места</p>
+        <h2 class="h m">Выбери<br>место.</h2>
+        <p class="p">Восемь станций вдоль окна. Каждая — с телефоном, наушниками и держателем.</p>
+      </header>
+
+      <div class="seat-layout">
+        <div class="car" data-rev>
+          <div class="window-strip"><span>ОКНО · ГОРОД И ПОЕЗДА</span></div>
+          <div class="seat-grid" id="seatGrid" aria-live="polite"></div>
+          <div class="car-legend">
+            <span><i class="free"></i>свободно</span>
+            <span><i class="mine"></i>ваше</span>
+            <span><i class="taken"></i>занято</span>
+          </div>
+        </div>
+
+        <aside class="summary" data-rev>
+          <p class="kicker mono">Ваш сеанс</p>
+          <p class="sum-date" data-b="date">—</p>
+          <p class="sum-time" data-b="time">Выберите время</p>
+          <dl>
+            <div><dt>Место</dt><dd data-b="seat">—</dd></div>
+            <div><dt>Тариф</dt><dd data-b="price">—</dd></div>
+          </dl>
+          <a class="btn r wide" href="#pay">Перейти к оплате →</a>
+          <p class="tiny">Бронь держим 10 минут после начала сеанса.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="pay" class="dark">
+    <div class="wrap pay-wrap">
+      <header class="sec-head" data-rev>
+        <p class="eyebrow">04 · Оплата</p>
+        <h2 class="h m">Оплати<br>сеанс.</h2>
+        <p class="p">Демо-оплата. Введите любые данные карты — деньги не спишутся.</p>
+      </header>
+
+      <div class="pay-grid">
+        <form class="pay-form" id="payForm" data-rev novalidate>
+          <div class="fields">
+            <label>Имя и фамилия<input id="fName" name="name" autocomplete="name" placeholder="Алексей Смирнов" required></label>
+            <label>Телефон<input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label>
+            <label class="full">Номер карты<input id="fCard" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" required></label>
+            <label>Срок<input id="fExp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ/ГГ" maxlength="5" required></label>
+            <label>CVC<input id="fCvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" required></label>
+          </div>
+
+          <div class="demo-card" aria-hidden="true">
+            <span class="chip"></span>
+            <p class="dc-num" id="dcNum">•••• •••• •••• ••••</p>
+            <div class="dc-row"><span id="dcName">METROBOOPHONE</span><span id="dcExp">••/••</span></div>
+            <b>ДЕМО-КАРТА</b>
+          </div>
+
+          <div class="pay-row">
+            <p class="pay-total"><small>К оплате</small><b data-b="price">—</b></p>
+            <button class="btn r" type="submit" id="payBtn">Оплатить сеанс</button>
+          </div>
+          <p class="tiny" id="payHint">Выберите сеанс и место выше, затем оплатите.</p>
+        </form>
+
+        <aside class="ticket" id="ticket" data-rev aria-live="polite">
+          <div class="t-strip">METROBOOPHONE <span>BOOKING PASS</span></div>
+          <div class="t-main">
+            <p class="kicker mono">Сеанс</p>
+            <div class="t-big"><b data-b="time">—</b><i></i><span data-b="seat">—</span></div>
+            <div class="t-grid">
+              <div><small>Дата</small><b data-b="date">—</b></div>
+              <div><small>Тариф</small><b data-b="price">—</b></div>
+              <div><small>Место</small><b data-b="seat">—</b></div>
+            </div>
+          </div>
+          <div class="t-side">
+            <span class="t-code-label mono">Код брони</span>
+            <b class="t-code" id="tCode">— — — —</b>
+            <div class="barcode"></div>
+          </div>
+          <p class="t-note">Покажите код на стойке. Приходите за 5 минут до сеанса.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <h2 class="h m" data-rev>До встречи<br>на платформе.</h2>
+        <div class="foot-cols" data-rev>
+          <div><h5>Бронь</h5><a href="#book">Сеансы</a><a href="#tariffs">Тарифы</a><a href="#seats">Места</a><a href="#pay">Оплата</a></div>
+          <div><h5>Сеансы</h5><p class="mono small">8:10 · 9:15 · 10:15<br>11:20 · 12:25 · 13:30<br>14:35 · 15:40</p></div>
+          <div><h5>Клуб</h5><p class="mono small">Москва, ул. Оконная, 8<br>м. «Платформа»<br>Ежедневно, 10:00–17:00</p></div>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© 2026 MetroBoophone · демо-сайт</span>
+        <span class="sp"></span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div id="bar" aria-live="polite">
+  <span class="mono" data-b="barLine">Выберите сеанс</span>
+  <b data-b="price">—</b>
+  <a class="btn k" href="#pay" id="barGo">К оплате →</a>
+</div>
+
+<div id="menu" aria-hidden="true">
+  <button id="menuClose"><span>Закрыть</span><i></i></button>
+  <nav>
+    <a href="#book"><small>01</small>Сеансы</a>
+    <a href="#tariffs"><small>02</small>Тарифы</a>
+    <a href="#seats"><small>03</small>Места</a>
+    <a href="#pay"><small>04</small>Оплата</a>
+  </nav>
+  <p>MetroBoophone · игровой клуб у метро</p>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
