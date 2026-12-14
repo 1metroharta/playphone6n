@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "bookings": {
+      ".read": true,
+      "$date": {
+        "$slot": {
+          ".write": "!data.exists()",
+          ".validate": "newData.hasChildren(['code','date','time','price']) && newData.child('code').isString() && newData.child('code').val().length == 8 && newData.child('date').val() == $date && newData.child('time').isString() && newData.child('price').isNumber()"
+        }
+      }
+    },
+    "used": {
+      ".read": true,
+      "$date": {
+        "$slot": {
+          ".write": true,
+          ".validate": "newData.hasChild('at')"
+        }
+      }
+    }
+  }
+}

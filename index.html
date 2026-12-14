@@ -3,234 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MetroBoophone · бронирование сеанса</title>
-<meta name="description" content="MetroBoophone — игровой клуб у окна метро. Выберите сеанс, место и оплатите игру в телефон.">
+<title>MetroBoophone · играй у окна</title>
+<meta name="description" content="MetroBoophone — игровой клуб у метро. Один телефон, один сеанс. Бронируйте на 3 недели вперёд и получайте код на 8 цифр.">
 <meta name="theme-color" content="#0B0C0E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23D71921'/%3E%3Crect x='23' y='14' width='18' height='36' rx='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='44' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23FF3B4E'/%3E%3Cstop offset='1' stop-color='%23FFB627'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='23' y='13' width='18' height='38' rx='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='44' r='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=16">
 </head>
-<body>
+<body data-theme="dawn">
+
+<div id="load" aria-hidden="true">
+  <div class="ld-mark"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3.2"/><path d="M10 5.4h4"/><circle cx="12" cy="18.1" r="1.1"/></svg></div>
+  <p>Открываем окно…</p>
+  <i><b></b></i>
+  <small>MetroBoophone · игровой клуб у метро</small>
+</div>
 
 <header id="hdr">
-  <a class="tab" href="#top" aria-label="MetroBoophone, в начало">
+  <a class="tab" href="#top" aria-label="MetroBoophone — в начало">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3.2"/><path d="M10 5.4h4"/><circle cx="12" cy="18.1" r="1.1"/></svg>
   </a>
   <nav aria-label="Основная навигация">
-    <a href="#book">Сеансы</a>
-    <a href="#tariffs">Тарифы</a>
-    <a href="#seats">Места</a>
-    <a href="#pay">Оплата</a>
+    <a href="#book" data-nav="book">Сеансы</a>
+    <a href="#tariffs" data-nav="tariffs">Тарифы</a>
+    <a href="#how" data-nav="how">Как это работает</a>
+    <a href="#mine" data-nav="mine">Мои брони</a>
   </nav>
-  <span class="hdr-note mono">МОСКВА · 10:00–17:00</span>
+  <span class="hdr-pill mono">21 ДЕНЬ ВПЕРЁД</span>
   <a class="cta" href="#book">Забронировать</a>
   <button id="menuBtn" aria-expanded="false" aria-controls="menu"><span>Меню</span><i></i></button>
 </header>
 
-<aside id="rail" aria-label="Разделы">
-  <button data-r="book"><span>Сеансы</span><i></i></button>
-  <button data-r="tariffs"><span>Тарифы</span><i></i></button>
-  <button data-r="seats"><span>Места</span><i></i></button>
-  <button data-r="pay"><span>Оплата</span><i></i></button>
+<aside id="rail" aria-label="Разделы страницы">
+  <button data-r="book"><span>01 · Сеансы</span><i></i></button>
+  <button data-r="tariffs"><span>02 · Тарифы</span><i></i></button>
+  <button data-r="how"><span>03 · Как это работает</span><i></i></button>
+  <button data-r="mine"><span>04 · Мои брони</span><i></i></button>
 </aside>
 
-<main>
-  <section id="top" class="hero">
-    <div class="scene" aria-hidden="true">
-      <div class="sky"></div>
-      <div class="sun"></div>
-      <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-      <svg class="skyline far" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <path d="M0 320V220h46v-44h34v44h40V150h28v-42h22v42h54v70h44v-98h30v98h52v-52h26v52h58v-118h24v-34h20v34h24v118h46v-72h30v72h48v-42h34v42h58V182h28v-64h26v64h30v138h44v-86h30v86h54v-52h26v52h56V196h30v-52h24v52h32v124h50v-78h30v78h60v-96h26v96h48z"/>
-      </svg>
-      <svg class="skyline near" viewBox="0 0 1440 300" preserveAspectRatio="none">
-        <path d="M0 300V250h60v-52h44v52h52v-84h30v84h66v-40h38v40h70v-108h26v108h58v-58h32v58h64v-92h28v92h56v-44h36v44h72v-76h30v76h52v-38h34v38h62v-64h28v64h58v-50h30v50h54v-96h26v96h64v-58h32v58h56v-42h34v42h64v-70h26v70h50z"/>
-      </svg>
-      <div class="bridge"><span class="train"></span></div>
-      <div class="water"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="vignette"></div>
-    </div>
+<div id="scene" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <div class="sun"><span></span></div>
+  <div class="stars"></div>
+  <div class="clouds"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+  <svg class="city far" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <defs>
+      <pattern id="winFar" width="18" height="22" patternUnits="userSpaceOnUse">
+        <rect x="4" y="5" width="4" height="5" rx="1" fill="#fff" opacity=".55"/>
+      </pattern>
+    </defs>
+    <path class="city-fill" d="M0 320V226h44v-40h32v40h38v-84h26v-44h20v44h52v74h42v-96h28v96h50v-50h26v50h56v-116h22v-32h18v32h22v116h44v-70h30v70h46v-40h32v40h56V188h26v-62h24v62h28v132h42v-84h30v84h52v-50h26v50h54V202h30v-50h22v50h30v118h48v-76h30v76h58v-94h24v94h44z"/>
+    <path class="city-win" d="M0 320V226h44v-40h32v40h38v-84h26v-44h20v44h52v74h42v-96h28v96h50v-50h26v50h56v-116h22v-32h18v32h22v116h44v-70h30v70h46v-40h32v40h56V188h26v-62h24v62h28v132h42v-84h30v84h52v-50h26v50h54V202h30v-50h22v50h30v118h48v-76h30v76h58v-94h24v94h44z" fill="url(#winFar)"/>
+  </svg>
+  <svg class="city near" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <defs>
+      <pattern id="winNear" width="16" height="18" patternUnits="userSpaceOnUse">
+        <rect x="3" y="4" width="5" height="6" rx="1" fill="#FFD98A" opacity=".85"/>
+        <rect x="9" y="4" width="3" height="6" rx="1" fill="#FF9B71" opacity=".6"/>
+      </pattern>
+    </defs>
+    <path class="city-fill" d="M0 300V252h56v-50h42v50h50v-82h28v82h62v-38h36v38h66v-106h24v106h56v-56h30v56h62v-90h26v90h54v-42h34v42h68v-74h28v74h50v-36h32v36h58v-62h26v62h56v-48h28v48h52v-94h24v94h62v-56h30v56h54v-40h32v40h62v-68h24v68h48z"/>
+    <path d="M0 300V252h56v-50h42v50h50v-82h28v82h62v-38h36v38h66v-106h24v106h56v-56h30v56h62v-90h26v90h54v-42h34v42h68v-74h28v74h50v-36h32v36h58v-62h26v62h56v-48h28v48h52v-94h24v94h62v-56h30v56h54v-40h32v40h62v-68h24v68h48z" fill="url(#winNear)"/>
+  </svg>
+  <div class="bridge">
+    <div class="b-deck"></div>
+    <div class="b-arch"></div><div class="b-arch two"></div>
+    <div class="train"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="water"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="glow"></div>
+  <div class="grain"></div>
+</div>
 
-    <div class="hero-copy" data-rev>
-      <p class="eyebrow">MetroBoophone · игровой клуб у метро</p>
-      <h1 class="h">Играй<br>у окна.</h1>
-      <p class="lead">Восемь сеансов в день.<br>Восемь мест у панорамного окна.</p>
-      <div class="row">
-        <a class="btn r" href="#book">Выбрать сеанс →</a>
-        <a class="btn o" href="#tariffs">Смотреть тарифы</a>
-      </div>
-    </div>
+<main id="ui">
 
-    <div class="device-wrap" aria-hidden="true">
-      <div class="device">
-        <div class="notch"></div>
-        <div class="screen">
-          <div class="game">
-            <div class="g-ring r1"></div><div class="g-ring r2"></div><div class="g-ring r3"></div>
-            <div class="g-hill h1"></div><div class="g-hill h2"></div>
-            <div class="g-road"></div>
-            <div class="g-hud top"><span class="live-dot"></span>LIVE<b>04:12</b></div>
-            <div class="g-score">12 480<small>ОЧКИ</small></div>
-            <div class="g-joy"></div>
-            <div class="g-btn"></div>
-            <div class="g-name">METRO<br>RUN</div>
-          </div>
+  <section id="top" class="sc hero" data-theme="dawn">
+    <div class="hero-grid">
+      <div class="hero-copy" data-rev>
+        <p class="eyebrow">Москва · клуб у метро</p>
+        <h1 class="h">Играй<br><span class="grad">у окна.</span></h1>
+        <p class="lead">Один телефон. Один сеанс.<br>Город за стеклом — бонусом.</p>
+        <div class="row">
+          <a class="btn r" href="#book">Выбрать сеанс <span class="ar">→</span></a>
+          <a class="btn glassbtn" href="#how">Как это работает</a>
+        </div>
+        <div class="hero-mini">
+          <span><b id="freeToday">—</b> <span id="freeLabel">свободно сегодня</span></span>
+          <span><b>21</b> день вперёд</span>
+          <span><b>8</b> цифр в коде</span>
         </div>
       </div>
-      <div class="float f1"><small>Сеанс 8:10</small><b>14 р</b></div>
-      <div class="float f2"><small>Свободно</small><b>6 из 8</b></div>
-      <div class="float f3"><small>Длительность</small><b>55 мин</b></div>
-    </div>
 
-    <div class="live mono" aria-hidden="true">СТАНЦИЯ <b>«ОКНО»</b><br>ОТКРЫТО <b>8:10–16:35</b><br>ТАРИФ <b>от 7 р</b></div>
-    <div class="hint mid"><span class="ring">↓</span>Листай к сеансам</div>
+      <div class="device-wrap" data-rev aria-hidden="true">
+        <div class="device">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="game">
+              <span class="g-sun"></span>
+              <span class="g-hill h1"></span><span class="g-hill h2"></span><span class="g-hill h3"></span>
+              <span class="g-runner"></span>
+              <span class="g-block b1"></span><span class="g-block b2"></span><span class="g-block b3"></span>
+              <div class="g-hud"><span class="live-dot"></span>СЕАНС<b>12:25</b></div>
+              <div class="g-score">12 480<small>ОЧКИ</small></div>
+              <div class="g-joy"><i></i></div>
+              <div class="g-name">METRO<br>RUN</div>
+            </div>
+          </div>
+        </div>
+        <div class="float f1"><small>Сегодня</small><b>12:25</b></div>
+        <div class="float f2"><small>Цена</small><b>12 р</b></div>
+        <div class="float f3"><small>Сеанс</small><b>17 мин</b></div>
+        <div class="float f4"><small>Код</small><b class="mono">• • • • • • • •</b></div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="live mono">СТАНЦИЯ <b>«ОКНО»</b> · ОТКРЫТО <b>8:10–16:35</b></div>
+      <a class="scroll-hint" href="#book"><span class="ring">↓</span>Листай к сеансам</a>
+    </div>
   </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>METROBOOPHONE</span><i>✳</i><span>ИГРАЙ У ОКНА</span><i>✳</i><span>3 НЕДЕЛИ ВПЕРЁД</span><i>✳</i><span>ОДИН СЕАНС — ОДНО УСТРОЙСТВО</span><i>✳</i>
+      <span>METROBOOPHONE</span><i>✳</i><span>ИГРАЙ У ОКНА</span><i>✳</i><span>3 НЕДЕЛИ ВПЕРЁД</span><i>✳</i><span>ОДИН СЕАНС — ОДНО УСТРОЙСТВО</span><i>✳</i>
+    </div>
+  </div>
 
   <section class="facts" aria-label="Клуб в цифрах">
-    <div><b>08</b><small>сеансов в день</small></div>
-    <div><b>08</b><small>мест у окна</small></div>
-    <div><b>55</b><small>минут игра</small></div>
-    <div><b>7–14 р</b><small>цена сеанса</small></div>
+    <div class="fact" data-rev><span class="fi" style="--c1:#FF3B4E;--c2:#FFB627">🎮</span><b>01</b><p>устройство на время сеанса</p></div>
+    <div class="fact" data-rev><span class="fi" style="--c1:#8B5CF6;--c2:#22D3EE">📅</span><b>21</b><p>день брони вперёд</p></div>
+    <div class="fact" data-rev><span class="fi" style="--c1:#34D399;--c2:#FFB627">⏱</span><b>12–17</b><p>минут чистого экрана</p></div>
+    <div class="fact" data-rev><span class="fi" style="--c1:#FF7EB6;--c2:#FF3B4E">🎟</span><b>7–14 р</b><p>цена одного сеанса</p></div>
   </section>
 
-  <section id="book" class="light">
+  <section id="book" class="sc book" data-theme="day">
     <div class="wrap">
       <header class="sec-head" data-rev>
-        <p class="eyebrow">01 · Сеансы</p>
-        <h2 class="h m">Выбери<br>сеанс.</h2>
-        <p class="p">Сначала день. Потом время. Для каждого дня — только те сеансы, которые работают.</p>
+        <p class="eyebrow">01 · Бронирование</p>
+        <h2 class="h m">Выбери день<br>и время.</h2>
+        <p class="p">На каждое время — одно устройство. Вы занимаете его целиком на весь сеанс. Бронируем на 3 недели вперёд.</p>
       </header>
 
-      <div class="panel" data-rev>
-        <div class="panel-top">
-          <div>
-            <p class="kicker mono">День</p>
-            <div class="days" id="days"></div>
+      <div class="book-grid">
+        <div class="book-main card" data-rev>
+          <div class="book-top">
+            <div>
+              <p class="kicker mono">День</p>
+              <div class="day-scroll"><div class="days" id="days"></div></div>
+            </div>
+            <p class="day-note" id="dayNote">Выберите день</p>
           </div>
-          <p class="day-note" id="dayNote">Сеансы начинаются с 8:10.</p>
+          <div class="times" id="times" aria-live="polite"></div>
+          <div class="book-legend">
+            <span><i class="lg free"></i>свободно</span>
+            <span><i class="lg mine"></i>ваша бронь</span>
+            <span><i class="lg taken"></i>занято</span>
+            <span class="fb" id="fbState" title="Статус Firebase"><i></i><span>Проверяем брони…</span></span>
+          </div>
         </div>
-        <div class="times" id="times" aria-live="polite"></div>
-      </div>
 
-      <div class="book-foot" data-rev>
-        <p class="mono">14:35 · пн, вт, ср, пт &nbsp;/&nbsp; 15:40 · только ср</p>
-        <a class="btn k" href="#seats" id="toSeats">Выбрать место →</a>
+        <aside class="pick card" id="pick" data-rev aria-live="polite">
+          <div class="pick-empty" id="pickEmpty">
+            <div class="pick-orb"></div>
+            <p class="kicker mono">Ваш сеанс</p>
+            <p class="pick-hint">Выберите день и время слева — покажем цену и кнопку оплаты.</p>
+          </div>
+          <div class="pick-live" id="pickLive" hidden>
+            <p class="kicker mono">Ваш сеанс</p>
+            <div class="pick-date" data-p="date">—</div>
+            <div class="pick-time" data-p="time">—</div>
+            <div class="pick-window mono" data-p="window">—</div>
+            <dl class="pick-rows">
+              <div><dt>Устройство</dt><dd>1 шт.</dd></div>
+              <div><dt>Тариф</dt><dd data-p="price">—</dd></div>
+              <div><dt>Длительность</dt><dd data-p="dur">—</dd></div>
+            </dl>
+            <button class="btn r wide" id="payOpen">Оплатить <span data-p="price">—</span> →</button>
+            <p class="tiny">Оплата демонстрационная. Деньги не списываются.</p>
+          </div>
+          <div class="pick-note">
+            <span class="spark">✦</span>
+            <p>Код из 8 цифр придёт после оплаты. Он действует только на этот сеанс.</p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section id="tariffs" class="dark">
+  <section id="tariffs" class="sc tariffs" data-theme="night">
     <div class="wrap">
       <header class="sec-head spread" data-rev>
         <div>
           <p class="eyebrow">02 · Тарифы</p>
           <h2 class="h m">Цена<br>по часам.</h2>
         </div>
-        <p class="p">Раннее утро — дороже: окно свободнее, город только просыпается. Днём — дешевле.</p>
+        <p class="p">Утро — дороже: окно свободнее, город только просыпается. Днём — дешевле. Всё честно, без скрытых доплат.</p>
       </header>
       <div class="tariffs" id="tariffsList" data-rev></div>
-      <p class="note mono">Оплата на сайте — демонстрационная. Деньги не списываются.</p>
+      <p class="note mono">Цена за один сеанс · одно устройство · оплата на сайте демонстрационная</p>
     </div>
   </section>
 
-  <section id="seats" class="light">
+  <section id="how" class="sc how" data-theme="mint">
     <div class="wrap">
       <header class="sec-head" data-rev>
-        <p class="eyebrow">03 · Места</p>
-        <h2 class="h m">Выбери<br>место.</h2>
-        <p class="p">Восемь станций вдоль окна. Каждая — с телефоном, наушниками и держателем.</p>
+        <p class="eyebrow">03 · Как это работает</p>
+        <h2 class="h m">Три шага<br>до игры.</h2>
       </header>
 
-      <div class="seat-layout">
-        <div class="car" data-rev>
-          <div class="window-strip"><span>ОКНО · ГОРОД И ПОЕЗДА</span></div>
-          <div class="seat-grid" id="seatGrid" aria-live="polite"></div>
-          <div class="car-legend">
-            <span><i class="free"></i>свободно</span>
-            <span><i class="mine"></i>ваше</span>
-            <span><i class="taken"></i>занято</span>
-          </div>
+      <div class="steps" data-rev>
+        <article class="step" style="--a:#FF3B4E;--b:#FFB627">
+          <span class="sn">01</span>
+          <h3>Выбери сеанс</h3>
+          <p>День и время. На слот — одно устройство, поэтому бронь достаётся только вам.</p>
+        </article>
+        <article class="step" style="--a:#8B5CF6;--b:#22D3EE">
+          <span class="sn">02</span>
+          <h3>Оплати и получи код</h3>
+          <p>Одно нажатие — и на экране восьмизначный код. Он открывает устройство на сеансе.</p>
+        </article>
+        <article class="step" style="--a:#34D399;--b:#FFB626">
+          <span class="sn">03</span>
+          <h3>Введи код в приложении</h3>
+          <p>Администратор вводит код на планшете. Устройство разблокируется ровно до конца сеанса.</p>
+        </article>
+      </div>
+
+      <div class="how-grid">
+        <div class="windows card dark" data-rev>
+          <p class="kicker mono">Расписание сеансов</p>
+          <h3 class="hh">Когда включается игра</h3>
+          <div class="win-list" id="winList"></div>
+          <p class="days-note">Пн–пт: все сеансы · 14:35: пн, вт, ср, пт · 15:40: только среда</p>
         </div>
-
-        <aside class="summary" data-rev>
-          <p class="kicker mono">Ваш сеанс</p>
-          <p class="sum-date" data-b="date">—</p>
-          <p class="sum-time" data-b="time">Выберите время</p>
-          <dl>
-            <div><dt>Место</dt><dd data-b="seat">—</dd></div>
-            <div><dt>Тариф</dt><dd data-b="price">—</dd></div>
-          </dl>
-          <a class="btn r wide" href="#pay">Перейти к оплате →</a>
-          <p class="tiny">Бронь держим 10 минут после начала сеанса.</p>
-        </aside>
+        <div class="admin card" data-rev>
+          <span class="admin-badge mono">ANDROID · ДЛЯ АДМИНОВ</span>
+          <h3 class="hh">Приложение<br>разблокировки</h3>
+          <p>Планшет на стойке блокирует устройство в начале сеанса. Введите код оплатчика — игра откроется до конца сеанса.</p>
+          <ul class="admin-list">
+            <li>Код действует один раз и только на свой сеанс</li>
+            <li>Экран блокируется автоматически по расписанию</li>
+            <li>Работает без интернета, если коды уже загружены</li>
+          </ul>
+          <a class="btn r wide" href="apk/MetroBoophoneAdmin.apk" download>Скачать APK ↓</a>
+          <p class="tiny" id="apkNote">Android 6.0+ · нужен доступ администратора устройства</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="pay" class="dark">
-    <div class="wrap pay-wrap">
-      <header class="sec-head" data-rev>
-        <p class="eyebrow">04 · Оплата</p>
-        <h2 class="h m">Оплати<br>сеанс.</h2>
-        <p class="p">Демо-оплата. Введите любые данные карты — деньги не спишутся.</p>
-      </header>
-
-      <div class="pay-grid">
-        <form class="pay-form" id="payForm" data-rev novalidate>
-          <div class="fields">
-            <label>Имя и фамилия<input id="fName" name="name" autocomplete="name" placeholder="Алексей Смирнов" required></label>
-            <label>Телефон<input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label>
-            <label class="full">Номер карты<input id="fCard" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" required></label>
-            <label>Срок<input id="fExp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ/ГГ" maxlength="5" required></label>
-            <label>CVC<input id="fCvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" required></label>
-          </div>
-
-          <div class="demo-card" aria-hidden="true">
-            <span class="chip"></span>
-            <p class="dc-num" id="dcNum">•••• •••• •••• ••••</p>
-            <div class="dc-row"><span id="dcName">METROBOOPHONE</span><span id="dcExp">••/••</span></div>
-            <b>ДЕМО-КАРТА</b>
-          </div>
-
-          <div class="pay-row">
-            <p class="pay-total"><small>К оплате</small><b data-b="price">—</b></p>
-            <button class="btn r" type="submit" id="payBtn">Оплатить сеанс</button>
-          </div>
-          <p class="tiny" id="payHint">Выберите сеанс и место выше, затем оплатите.</p>
-        </form>
-
-        <aside class="ticket" id="ticket" data-rev aria-live="polite">
-          <div class="t-strip">METROBOOPHONE <span>BOOKING PASS</span></div>
-          <div class="t-main">
-            <p class="kicker mono">Сеанс</p>
-            <div class="t-big"><b data-b="time">—</b><i></i><span data-b="seat">—</span></div>
-            <div class="t-grid">
-              <div><small>Дата</small><b data-b="date">—</b></div>
-              <div><small>Тариф</small><b data-b="price">—</b></div>
-              <div><small>Место</small><b data-b="seat">—</b></div>
-            </div>
-          </div>
-          <div class="t-side">
-            <span class="t-code-label mono">Код брони</span>
-            <b class="t-code" id="tCode">— — — —</b>
-            <div class="barcode"></div>
-          </div>
-          <p class="t-note">Покажите код на стойке. Приходите за 5 минут до сеанса.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <footer class="foot">
+  <section id="mine" class="sc mine" data-theme="dawn">
     <div class="wrap">
-      <div class="foot-top">
-        <h2 class="h m" data-rev>До встречи<br>на платформе.</h2>
-        <div class="foot-cols" data-rev>
-          <div><h5>Бронь</h5><a href="#book">Сеансы</a><a href="#tariffs">Тарифы</a><a href="#seats">Места</a><a href="#pay">Оплата</a></div>
-          <div><h5>Сеансы</h5><p class="mono small">8:10 · 9:15 · 10:15<br>11:20 · 12:25 · 13:30<br>14:35 · 15:40</p></div>
-          <div><h5>Клуб</h5><p class="mono small">Москва, ул. Оконная, 8<br>м. «Платформа»<br>Ежедневно, 10:00–17:00</p></div>
+      <header class="sec-head" data-rev>
+        <p class="eyebrow">04 · Мои брони</p>
+        <h2 class="h m">Твои<br>коды.</h2>
+        <p class="p">Коды хранятся в этом браузере. Покажите код администратору перед сеансом.</p>
+      </header>
+      <div class="mine-list" id="mineList" data-rev></div>
+      <div class="mine-empty card" id="mineEmpty" data-rev>
+        <span>🎟</span>
+        <p>Пока ни одной брони. Самое время выбрать сеанс.</p>
+        <a class="btn k" href="#book">К сеансам →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc faq-sc" data-theme="day">
+    <div class="wrap">
+      <header class="sec-head" data-rev>
+        <p class="eyebrow">05 · Вопросы</p>
+        <h2 class="h m">Коротко<br>о главном.</h2>
+      </header>
+      <div class="faq" data-rev>
+        <details open><summary>Сколько устройств на одно время?</summary><p>Одно. Вы бронируете не место, а весь сеанс с одним телефоном. Поэтому в списке времени нет выбора из восьми мест.</p></details>
+        <details><summary>На сколько дней вперёд можно бронировать?</summary><p>На 21 день, то есть на текущую и две следующие недели. Дни без сеансов неактивны.</p></details>
+        <details><summary>Как работает код?</summary><p>После оплаты вы получаете 8 цифр. Код действует только на выбранный сеанс и только один раз. Введите его в приложении администратора.</p></details>
+        <details><summary>Что если я опоздаю?</summary><p>Код действует до конца сеанса. После окончания он гаснет, и устройство снова блокируется.</p></details>
+        <details><summary>Оплата настоящая?</summary><p>Пока нет: это демонстрационная оплата. Деньги не списываются, карта не нужна. Бронь всё равно сохраняется в Firebase.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sc foot" data-theme="night">
+    <div class="wrap">
+      <p class="eyebrow">До встречи</p>
+      <h2 class="h big">У окна.</h2>
+      <div class="foot-cols" data-rev>
+        <div>
+          <h5>Бронь</h5>
+          <a href="#book">Сеансы</a><a href="#tariffs">Тарифы</a><a href="#mine">Мои брони</a>
+        </div>
+        <div>
+          <h5>Сеансы</h5>
+          <p class="mono small">8:10 · 9:15 · 10:15<br>11:20 · 12:25 · 13:30<br>14:35 · 15:40</p>
+        </div>
+        <div>
+          <h5>Клуб</h5>
+          <p class="mono small">Москва, ул. Оконная, 8<br>м. «Платформа»<br>Ежедневно, 10:00–17:00</p>
+        </div>
+        <div>
+          <h5>Админам</h5>
+          <a href="apk/MetroBoophoneAdmin.apk" download>Скачать APK</a>
+          <a href="firebase-rules.json" target="_blank" rel="noopener">Правила Firebase</a>
+          <span class="fb foot-fb" id="fbFoot"><i></i><span>Firebase: …</span></span>
         </div>
       </div>
       <div class="legal">
@@ -242,10 +320,12 @@
   </footer>
 </main>
 
-<div id="bar" aria-live="polite">
-  <span class="mono" data-b="barLine">Выберите сеанс</span>
-  <b data-b="price">—</b>
-  <a class="btn k" href="#pay" id="barGo">К оплате →</a>
+<div id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="mx" data-close aria-label="Закрыть">×</button>
+    <div id="mBody"></div>
+  </div>
 </div>
 
 <div id="menu" aria-hidden="true">
@@ -253,14 +333,16 @@
   <nav>
     <a href="#book"><small>01</small>Сеансы</a>
     <a href="#tariffs"><small>02</small>Тарифы</a>
-    <a href="#seats"><small>03</small>Места</a>
-    <a href="#pay"><small>04</small>Оплата</a>
+    <a href="#how"><small>03</small>Как это работает</a>
+    <a href="#mine"><small>04</small>Мои брони</a>
+    <a href="apk/MetroBoophoneAdmin.apk" download><small>APK</small>Приложение админа</a>
   </nav>
-  <p>MetroBoophone · игровой клуб у метро</p>
+  <p>MetroBoophone · играй у окна</p>
 </div>
 
+<div id="confetti" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>

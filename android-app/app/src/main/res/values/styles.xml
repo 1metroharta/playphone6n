@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Metro" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#07060D</item>
+        <item name="android:colorAccent">#FF3B4E</item>
+        <item name="android:statusBarColor">#07060D</item>
+        <item name="android:navigationBarColor">#07060D</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.Metro.Full" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#05040A</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+</resources>
